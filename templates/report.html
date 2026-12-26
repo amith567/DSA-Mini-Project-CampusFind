@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Report Lost or Found Item</h1>
+
+<form method="POST" action="/report">
+
+    <label>Item Name</label>
+    <input type="text" name="name"
+           placeholder="Enter item name" required>
+
+    <label>Category</label>
+    <input type="text" name="category"
+           placeholder="Example: Electronics, Books" required>
+
+    <label>Description</label>
+    <textarea name="description"
+              placeholder="Describe the item"></textarea>
+
+    <label>Location</label>
+    <input type="text" name="location"
+           placeholder="Where was it lost or found?" required>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Report Type</label>
+    <select name="report_type" required>
+        <option value="Lost">Lost</option>
+        <option value="Found">Found</option>
+    </select>
+
+    <button type="submit">Submit Report</button>
+
+</form>
+
+{% endblock %}

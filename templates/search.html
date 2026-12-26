@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Search Lost & Found Items</h1>
+
+<form method="GET" action="/search">
+
+    <label>Search By</label>
+
+    <select name="field">
+        <option value="name">Item Name</option>
+        <option value="category">Category</option>
+        <option value="id">Item ID</option>
+    </select>
+
+    <label>Enter Search Value</label>
+
+    <input type="text"
+           name="q"
+           placeholder="Enter item name, category or ID"
+           value="{{ query }}"
+           required>
+
+    <button type="submit">Search Item</button>
+
+</form>
+
+{% if searched %}
+
+    <h2>Search Results</h2>
+
+    {% if results %}
+
+        <div class="items">
+
+        {% for item in results %}
+
+            <div class="item-card">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>ID: {{ item.id }}</p>
+                <p>Category: {{ item.category }}</p>
+                <p>Location: {{ item.location }}</p>
+                <p>Date: {{ item.date }}</p>
+                <p>Type: {{ item.report_type }}</p>
+                <p>Status: {{ item.status }}</p>
+
+            </div>
+
+        {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No matching items found.</p>
+
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to CampusFind</h1>
+    <p>Find lost items and report things found on campus.</p>
+
+    <a class="button" href="/report">Report an Item</a>
+    <a class="button" href="/claims">View Claim Requests</a>
+</section>
+
+<h2>Recently Reported Items</h2>
+
+{% if undo_available %}
+<div class="item-card">
+    <h3>Recently Deleted Item</h3>
+    <p>You can restore your most recently deleted item.</p>
+
+    <form method="POST" action="{{ url_for('undo_delete') }}">
+        <button type="submit">Undo Last Delete</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="items">
+
+    {% for item in items %}
+
+    <div class="item-card">
+
+        <h3>{{ item.name }}</h3>
+
+        <p>Category: {{ item.category }}</p>
+        <p>Location: {{ item.location }}</p>
+        <p>Date: {{ item.date }}</p>
+        <p>Type: {{ item.report_type }}</p>
+        <p>Status: {{ item.status }}</p>
+
+        {% if item.report_type|lower == 'lost' %}
+        <a class="button"
+           href="{{ url_for('matches', item_id=item.id) }}">
+            Find Match
+        </a>
+        {% endif %}
+
+        {% if item.report_type|lower == 'found' and item.status == 'Pending' %}
+        <a class="button"
+           href="{{ url_for('claim', item_id=item.id) }}">
+            Claim Item
+        </a>
+        {% endif %}
+
+        <a class="button"
+           href="{{ url_for('edit', item_id=item.id) }}">
+            Edit
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('delete', item_id=item.id) }}"
+              onsubmit="return confirm('Are you sure you want to delete this item?');">
+
+            <button type="submit">Delete</button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <p>No items reported yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

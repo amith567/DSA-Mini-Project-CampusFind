@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Sort Lost & Found Items</h1>
+
+<form method="GET" action="/sort">
+
+    <label>Choose Sorting Algorithm</label>
+
+    <select name="algorithm">
+        <option value="bubble" {% if algorithm == 'bubble' %}selected{% endif %}>
+            Bubble Sort
+        </option>
+
+        <option value="insertion" {% if algorithm == 'insertion' %}selected{% endif %}>
+            Insertion Sort
+        </option>
+    </select>
+
+    <label>Sort By</label>
+
+    <select name="key">
+        <option value="date" {% if key == 'date' %}selected{% endif %}>Date</option>
+        <option value="name" {% if key == 'name' %}selected{% endif %}>Name</option>
+        <option value="category" {% if key == 'category' %}selected{% endif %}>Category</option>
+        <option value="id" {% if key == 'id' %}selected{% endif %}>ID</option>
+    </select>
+
+    <label>Sort Order</label>
+
+    <select name="order">
+        <option value="ascending" {% if order == 'ascending' %}selected{% endif %}>
+            Ascending
+        </option>
+
+        <option value="descending" {% if order == 'descending' %}selected{% endif %}>
+            Descending
+        </option>
+    </select>
+
+    <button type="submit">Sort Items</button>
+
+</form>
+
+<h2>Sorted Results</h2>
+
+<p>Algorithm: {{ algorithm }}</p>
+
+<div class="items">
+
+    {% for item in items %}
+
+    <div class="item-card">
+
+        <h3>{{ item.name }}</h3>
+
+        <p>ID: {{ item.id }}</p>
+        <p>Category: {{ item.category }}</p>
+        <p>Location: {{ item.location }}</p>
+        <p>Date: {{ item.date }}</p>
+        <p>Type: {{ item.report_type }}</p>
+        <p>Status: {{ item.status }}</p>
+
+    </div>
+
+    {% else %}
+
+    <p>No items available to sort.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Edit Item</h1>
+
+<form method="POST">
+
+    <label>Item Name</label>
+    <input type="text" name="name"
+           value="{{ item.name }}" required>
+
+    <label>Category</label>
+    <input type="text" name="category"
+           value="{{ item.category }}" required>
+
+    <label>Description</label>
+    <textarea name="description">{{ item.description }}</textarea>
+
+    <label>Location</label>
+    <input type="text" name="location"
+           value="{{ item.location }}" required>
+
+    <label>Date</label>
+    <input type="date" name="date"
+           value="{{ item.date }}" required>
+
+    <label>Report Type</label>
+    <select name="report_type" required>
+        <option value="Lost"
+            {% if item.report_type == "Lost" %}selected{% endif %}>
+            Lost
+        </option>
+
+        <option value="Found"
+            {% if item.report_type == "Found" %}selected{% endif %}>
+            Found
+        </option>
+    </select>
+
+    <button type="submit">Update Item</button>
+
+    <a href="/">Cancel</a>
+
+</form>
+
+{% endblock %}

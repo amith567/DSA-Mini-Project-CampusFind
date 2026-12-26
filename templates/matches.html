@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Possible Matching Items</h1>
+
+<div class="item-card">
+    <h2>Lost Item: {{ lost_item.name }}</h2>
+    <p>Category: {{ lost_item.category }}</p>
+    <p>Location: {{ lost_item.location }}</p>
+    <p>Date: {{ lost_item.date }}</p>
+</div>
+
+<h2>Matching Found Items</h2>
+
+{% for suggestion in suggestions %}
+
+<div class="item-card">
+
+    <h3>{{ suggestion.item.name }}</h3>
+
+    <p>Category: {{ suggestion.item.category }}</p>
+    <p>Location: {{ suggestion.item.location }}</p>
+    <p>Date: {{ suggestion.item.date }}</p>
+
+    <p>
+        <strong>Match Score:</strong>
+        {{ suggestion.score }}
+    </p>
+
+    <strong>Matching Reasons:</strong>
+
+    <ul>
+        {% for reason in suggestion.reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% else %}
+
+<p>No possible matches found.</p>
+
+{% endfor %}
+
+<a href="/">Back to Home</a>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind - Lost & Found</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>CampusFind</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/report">Report Item</a>
+            <a href="/search">Search Items</a>
+            <a href="/sort">Sort Items</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        CampusFind - College Lost and Found Portal
+    </footer>
+</body>
+</html>

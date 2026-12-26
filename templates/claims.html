@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Pending Claim Requests</h1>
+
+{% for claim in claims %}
+
+<div class="item-card">
+
+    <h2>{{ claim.item_name }}</h2>
+
+    <p>Student: {{ claim.claimant_name }}</p>
+    <p>Student ID: {{ claim.student_id }}</p>
+    <p>Contact: {{ claim.contact }}</p>
+    <p>Reason: {{ claim.reason }}</p>
+    <p>Status: {{ claim.status }}</p>
+
+    {% if loop.first %}
+
+    <p><strong>Next claim to process (FIFO)</strong></p>
+
+    <form method="POST" action="/process-claim">
+
+        <button type="submit"
+                name="decision"
+                value="Approved">
+            Approve
+        </button>
+
+        <button type="submit"
+                name="decision"
+                value="Rejected">
+            Reject
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% else %}
+
+<p>No pending claims available.</p>
+
+{% endfor %}
+
+<a href="/">Back to Home</a>
+
+{% endblock %}
