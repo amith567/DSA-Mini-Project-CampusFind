@@ -63,5 +63,15 @@ CampusFind/
 ├── templates/
 └── tests/
 
+## Live Demo
+
+CampusFind is deployed and accessible here:
+
+https://amithn7411.pythonanywhere.com
+
+## Project Repository
+
+https://github.com/amith567/DSA-Mini-Project-CampusFind
+
 AMITH N AMBEKAR
 24UG00567
