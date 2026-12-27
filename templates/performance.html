@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Performance Analysis</h1>
+    <p>Compare Bubble Sort and Insertion Sort using the same sample data.</p>
+    <p>Current CampusFind records: <strong>{{ item_count }}</strong></p>
+</section>
+
+<h2>Execution Time Comparison</h2>
+<p>Times are measured in milliseconds. Each result is the median of three runs; your computer's speed affects the values.</p>
+<div class="items">
+    {% for row in results %}
+    <div class="item-card">
+        <h3>{{ row.size }} sample records</h3>
+        <p>Bubble Sort: <strong>{{ row.bubble_ms }} ms</strong></p>
+        <p>Insertion Sort: <strong>{{ row.insertion_ms }} ms</strong></p>
+    </div>
+    {% endfor %}
+</div>
+
+<h2>Algorithm Complexity</h2>
+<div class="item-card">
+    <p><strong>Bubble Sort:</strong> Best case O(n) with the early-stop check; average and worst case O(n²).</p>
+    <p><strong>Insertion Sort:</strong> Best case O(n); average and worst case O(n²).</p>
+    <p>These timings are an experiment, not a guarantee that one algorithm is always faster.</p>
+</div>
+{% endblock %}
