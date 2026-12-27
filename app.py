@@ -1,5 +1,6 @@
 
 from flask import Flask, render_template, request, redirect, url_for, abort
+import time
 
 from database.db import (
     init_db, add_item, get_all_items, update_item,
@@ -310,6 +311,46 @@ def process_claim_route():
         update_item_status(claim["item_id"], "Returned")
 
     return redirect(url_for("view_claims"))
+
+
+
+# F7: PERFORMANCE ANALYSIS
+@app.route("/performance")
+def performance():
+    # Use repeatable sample records so results can be compared fairly.
+    sizes = [50, 100, 200, 400]
+    results = []
+
+    for size in sizes:
+        sample = [
+            {"name": f"Item {size - index:05d}", "date": "2026-12-01"}
+            for index in range(size)
+        ]
+
+        timings = {"bubble": [], "insertion": []}
+        for _ in range(3):
+            start = time.perf_counter()
+            bubble_sort(sample, key="name")
+            timings["bubble"].append((time.perf_counter() - start) * 1000)
+
+            start = time.perf_counter()
+            insertion_sort(sample, key="name")
+            timings["insertion"].append((time.perf_counter() - start) * 1000)
+
+        # Median reduces the effect of short-lived system activity.
+        bubble_ms = sorted(timings["bubble"])[1]
+        insertion_ms = sorted(timings["insertion"])[1]
+        results.append({
+            "size": size,
+            "bubble_ms": round(bubble_ms, 4),
+            "insertion_ms": round(insertion_ms, 4)
+        })
+
+    return render_template(
+        "performance.html",
+        results=results,
+        item_count=len(items_list.display())
+    )
 
 
 if __name__ == "__main__":
